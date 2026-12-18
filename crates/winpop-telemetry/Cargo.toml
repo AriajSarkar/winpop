@@ -1,6 +1,6 @@
 [package]
 name = "winpop-telemetry"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Accurate Linux procfs/sysfs/DRM/NVML telemetry and process control for winpop-taskmgr"
 license = "GPL-3.0-or-later"

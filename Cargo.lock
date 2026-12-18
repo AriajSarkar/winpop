@@ -4343,7 +4343,7 @@ dependencies = [
 
 [[package]]
 name = "winpop-taskmgr"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -4355,7 +4355,7 @@ dependencies = [
 
 [[package]]
 name = "winpop-telemetry"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "nix",
  "serde",

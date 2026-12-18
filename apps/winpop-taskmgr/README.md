@@ -57,20 +57,20 @@ sha256sum --ignore-missing -c SHA256SUMS
 
 **Native `.deb` Package (Recommended — Pop!_OS / Ubuntu 26.04 LTS):**
 ```bash
-sudo apt install ./winpop-taskmgr_0.1.0_amd64.deb
+sudo apt install ./winpop-taskmgr_0.1.1_amd64.deb
 ```
 *Note: if `apt` prints an `_apt` `Permission denied` notice for a local `.deb` inside `$HOME`, it is harmless and the install still succeeded.*
 
 **Portable AppImage:**
 ```bash
-chmod +x winpop-taskmgr-0.1.0-linux-x86_64.AppImage
-./winpop-taskmgr-0.1.0-linux-x86_64.AppImage
+chmod +x winpop-taskmgr-0.1.1-linux-x86_64.AppImage
+./winpop-taskmgr-0.1.1-linux-x86_64.AppImage
 ```
 
 **Portable `.tar.gz` (No `sudo` Required):**
 ```bash
-tar -xzf winpop-taskmgr-0.1.0-linux-x86_64.tar.gz
-cd winpop-taskmgr-0.1.0-linux-x86_64
+tar -xzf winpop-taskmgr-0.1.1-linux-x86_64.tar.gz
+cd winpop-taskmgr-0.1.1-linux-x86_64
 ./install.sh     # installs to ~/.local/bin + ~/.local/share
 ```
 
