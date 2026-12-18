@@ -1,0 +1,18 @@
+WinPop
+Copyright (C) 2026 AriajSarkar (https://github.com/AriajSarkar/winpop)
+
+This project is licensed under the GNU General Public License v3.0 or later
+(SPDX-License-Identifier: GPL-3.0-or-later). See the LICENSE file for the
+full legal terms.
+
+Attribution & Copyleft Notice (GPLv3 Section 7(b) & Sections 4-6):
+- Any redistribution or derivative work based on WinPop must retain this
+  copyright and attribution notice referencing AriajSarkar and the original
+  repository (https://github.com/AriajSarkar/winpop).
+- Any modified files must carry prominent notices stating that you changed
+  the files and the date of any change.
+- If you distribute software incorporating or derived from WinPop, you must
+  license the entire combined/derivative work under the GNU GPLv3 (or later)
+  and provide the complete corresponding source code publicly to recipients.
+
+Note: This software is provided "AS IS" without warranty of any kind.

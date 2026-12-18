@@ -1,0 +1,13 @@
+---
+description: WinPop workspace rules — Pop!_OS 26.04 Win11 experience, Tauri 2 + Tailwind v4 + Rust modularity, accurate Linux telemetry, and public GitHub safety.
+globs:
+alwaysApply: true
+---
+
+Follow `AGENTS.md` at the repository root and read the skills in `.cursor/skills/` (or `.agents/skills/`):
+- `minimal-change`: smallest clean diff, evidence before edits, zero slop or placeholder code.
+- `frontend-design`: deliberate render performance, local state, Windows 11 Fluent precision.
+- `code-quality`: `<=300` LOC per file, DRY, feature-module isolation, clean barrel exports.
+- Never commit personal paths, usernames, secrets, or proprietary Microsoft files.
+- Keep `.lex` strictly for native Linux executables/bundles (no `.exe`/Wine mixing right now).
+- Update `PROGRESS.md` and run `bun run lint`, `bun run test`, `cargo clippy --workspace --all-features -- -D warnings`, `cargo test --workspace`, and `cargo fmt --all -- --check` after changes.

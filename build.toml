@@ -1,0 +1,57 @@
+# WinPop — Build & Caching Configuration
+# Single source of truth read by scripts/build.ts.
+# Local caching stays in ./target and app cache folders.
+# CI uses lean main-branch-only GitHub Actions caches (well under the 10 GB repo limit).
+
+[workspace]
+package_manager = "bun"
+target_dir = "target"
+out_dir = "out"
+offline_supported = true
+
+[cache]
+# Enabled in .github/workflows/ci.yml (saves on main pushes only to prevent PR bloat).
+github_actions_cache = true
+save_on_default_branch_only = true
+rust_cache_action = "Swatinem/rust-cache@v2"
+bun_cache_dir = "~/.bun/install/cache"
+# Local Cargo workspace cache lives in ./target (shared across all workspace crates).
+cargo_target_dir = "target"
+# Enable Cargo incremental builds locally for dev and release-test profiles.
+cargo_incremental = true
+# Optional local compiler cache (set RUSTC_WRAPPER=sccache in your shell if installed).
+optional_rustc_wrapper = "sccache"
+# Local Vite/TypeScript incremental caches stay inside each app folder (gitignored).
+ts_incremental = true
+vite_cache = true
+
+[profiles.dev]
+cargo_args = []
+incremental = true
+
+[profiles.release-test]
+cargo_args = ["--profile", "release-test"]
+incremental = true
+lto = false
+
+[profiles.release]
+cargo_args = ["--release"]
+incremental = false
+lto = true
+strip = true
+
+[verify]
+rust_fmt = true
+rust_clippy = true
+rust_test = true
+live_telemetry_example = "verify_live"
+ui_checks = ["lint", "tailwind:check", "test", "build"]
+
+[[apps]]
+pkg = "winpop-taskmgr"
+bin = "winpop-taskmgr"
+out_bin = "Task Manager"
+version = "0.1.0"
+ui_dir = "apps/winpop-taskmgr"
+features = ["custom-protocol"]
+readme = "apps/winpop-taskmgr/README.md"

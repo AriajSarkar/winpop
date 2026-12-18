@@ -1,0 +1,58 @@
+@font-face {
+  font-family: "remixicon";
+  src: url("remixicon/fonts/remixicon.woff2") format("woff2");
+  font-display: block;
+}
+
+[class^="ri-"],
+[class*=" ri-"] {
+  font-family: "remixicon" !important;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ri-add-box-line::before { content: "\ea0f"; }
+.ri-apps-2-line::before { content: "\ea42"; }
+.ri-arrow-down-s-line::before { content: "\ea4e"; }
+.ri-arrow-right-s-line::before { content: "\ea6e"; }
+.ri-arrow-up-s-line::before { content: "\ea78"; }
+.ri-check-line::before { content: "\eb7b"; }
+.ri-checkbox-blank-line::before { content: "\eb7f"; }
+.ri-close-line::before { content: "\eb99"; }
+.ri-cpu-line::before { content: "\ebf0"; }
+.ri-error-warning-line::before { content: "\eca1"; }
+.ri-folder-open-line::before { content: "\ed70"; }
+.ri-group-line::before { content: "\ede3"; }
+.ri-history-line::before { content: "\ee17"; }
+.ri-home-4-line::before { content: "\ee1d"; }
+.ri-layout-grid-line::before { content: "\ee90"; }
+.ri-layout-row-line::before { content: "\ee9d"; }
+.ri-leaf-fill::before { content: "\eea2"; }
+.ri-leaf-line::before { content: "\eea3"; }
+.ri-list-unordered::before { content: "\eebe"; }
+.ri-menu-line::before { content: "\ef3e"; }
+.ri-more-fill::before { content: "\ef78"; }
+.ri-node-tree::before { content: "\ef90"; }
+.ri-palette-line::before { content: "\efc5"; }
+.ri-pause-line::before { content: "\efd8"; }
+.ri-play-fill::before { content: "\f00a"; }
+.ri-pulse-line::before { content: "\f035"; }
+.ri-restart-line::before { content: "\f080"; }
+.ri-scales-3-line::before { content: "\f0b7"; }
+.ri-search-line::before { content: "\f0d1"; }
+.ri-settings-3-line::before { content: "\f0e6"; }
+.ri-settings-4-line::before { content: "\f0e8"; }
+.ri-shield-check-line::before { content: "\f100"; }
+.ri-skull-line::before { content: "\f14a"; }
+.ri-speed-mini-line::before { content: "\f179"; }
+.ri-stop-fill::before { content: "\f1a0"; }
+.ri-subtract-line::before { content: "\f1af"; }
+.ri-terminal-box-line::before { content: "\f1f6"; }
+.ri-terminal-line::before { content: "\f1f8"; }
+.ri-user-3-line::before { content: "\f256"; }
+.ri-zoom-in-line::before { content: "\f2db"; }
+.ri-contract-up-down-line::before { content: "\f303"; }
+.ri-speed-up-line::before { content: "\f371"; }
+.ri-prohibited-line::before { content: "\f3a0"; }
+.ri-verified-badge-line::before { content: "\f3e8"; }

@@ -1,0 +1,34 @@
+# Rust / Cargo cache & staged outputs
+target/
+out/
+**/*.rs.bk
+*.pdb
+
+# Node / Bun / Vite+ / Tauri
+node_modules/
+dist/
+release/
+.vite/
+.vitest/
+*.log
+*.tsbuildinfo
+**/.tauri/
+
+# Personal notes & internal planning docs (kept local, not published)
+.github/PROGRESS.md
+.github/CHECKLIST.md
+.github/PLAN.md
+.github/RESEARCH_STUDY.md
+.github/RESOURCES.md
+zips/
+
+# Environment & local state
+.env
+.env.*
+!.env.example
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

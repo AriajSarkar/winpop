@@ -1,0 +1,7 @@
+[build]
+# Shared local Cargo build cache across all workspace crates (gitignored).
+# Keep compiler caching on disk here rather than in GitHub Actions cache storage.
+target-dir = "target"
+
+# Optional local compilation cache across clean rebuilds:
+# export RUSTC_WRAPPER=sccache  (if sccache is installed locally)

@@ -1,0 +1,204 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  RUSTC_WRAPPER: sccache
+  SCCACHE_GHA_ENABLED: "true"
+  SCCACHE_IDLE_TIMEOUT: "0"
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+jobs:
+  validate-tag:
+    name: Validate Tag & Signing Secret
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Verify signing key and tag match app version
+        id: meta
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          if [ -z "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            echo "::error::TAURI_SIGNING_PRIVATE_KEY secret is required for signed releases."
+            exit 1
+          fi
+          TAG="${GITHUB_REF#refs/tags/}"
+          TAG_VER="${TAG#v}"
+          CONF_VER="$(jq -r '.version' apps/winpop-taskmgr/src-tauri/tauri.conf.json)"
+          PKG_VER="$(jq -r '.version' apps/winpop-taskmgr/package.json)"
+          if [ "$TAG_VER" != "$CONF_VER" ] || [ "$TAG_VER" != "$PKG_VER" ]; then
+            echo "::error::Version mismatch: tag=$TAG_VER tauri.conf=$CONF_VER package.json=$PKG_VER"
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$TAG_VER" >> "$GITHUB_OUTPUT"
+
+  build-linux:
+    name: Build Linux (${{ matrix.bundle }})
+    needs: validate-tag
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    env:
+      RUSTFLAGS: "-C link-arg=-fuse-ld=mold"
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - bundle: deb
+            artifact_name: linux-deb
+            tarball: "true"
+          - bundle: appimage
+            artifact_name: linux-appimage
+            tarball: "false"
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install Linux Tauri dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev \
+            libgtk-3-dev \
+            libsoup-3.0-dev \
+            libjavascriptcoregtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            mold \
+            pkg-config \
+            jq
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Cache Bun packages
+        uses: actions/cache@v5
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('apps/winpop-taskmgr/bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: mozilla-actions/sccache-action@v0.0.10
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: winpop-release-${{ matrix.bundle }}
+          cache-targets: false
+
+      - name: Install frontend dependencies
+        working-directory: apps/winpop-taskmgr
+        run: bun install --frozen-lockfile
+
+      - name: Build & sign Linux bundle (${{ matrix.bundle }})
+        run: bash scripts/build-linux.sh "${{ matrix.bundle }}"
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+
+      - name: Package portable tarball
+        if: matrix.tarball == 'true'
+        run: |
+          mkdir -p out/release/bin
+          install -m 755 target/release/winpop-taskmgr "out/release/bin/Task Manager"
+          bun run scripts/package.ts --tar-only
+
+      - name: sccache stats
+        run: sccache --show-stats || true
+
+      - name: Stop sccache
+        if: always()
+        run: sccache --stop-server || true
+
+      - name: Upload Linux artifacts (${{ matrix.bundle }})
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: |
+            out/release/bundles/*.deb
+            out/release/bundles/*.AppImage
+            out/release/bundles/*.tar.gz
+            out/release/bundles/*.sig
+
+  create-release:
+    name: Create GitHub Release
+    needs: [validate-tag, build-linux]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Download Linux deb + tarball
+        uses: actions/download-artifact@v6
+        with:
+          name: linux-deb
+          path: artifacts/linux
+
+      - name: Download Linux AppImage
+        uses: actions/download-artifact@v6
+        with:
+          name: linux-appimage
+          path: artifacts/linux
+
+      - name: Generate updater manifest and checksums
+        run: |
+          bun run scripts/generate-updater-manifest.ts \
+            --artifacts artifacts \
+            --output artifacts/latest.json \
+            --repo "${{ github.repository }}" \
+            --tag "${{ needs.validate-tag.outputs.tag }}" \
+            --version "${{ needs.validate-tag.outputs.version }}"
+          (
+            cd artifacts/linux
+            sha256sum *.deb *.AppImage *.tar.gz *.sig > ../SHA256SUMS
+          )
+          sha256sum artifacts/latest.json | sed 's|artifacts/||' >> artifacts/SHA256SUMS
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.validate-tag.outputs.tag }}
+          name: WinPop ${{ needs.validate-tag.outputs.tag }}
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+          body: |
+            ## Downloads (Linux x86_64)
+
+            - **Debian / Pop!_OS / Ubuntu (`.deb`)**: Recommended package with built-in signed auto-updates.
+            - **AppImage (`.AppImage`)**: Portable single-file executable with built-in signed auto-updates.
+            - **Portable Tarball (`.tar.gz`)**: Standalone binary archive with `install.sh` / `uninstall.sh`.
+
+            ## Update Verification
+
+            - All updater installers include `.sig` Minisign signatures verified against the embedded public key inside `tauri.conf.json`.
+            - Checksums for every release artifact are published in `SHA256SUMS`.
+          files: |
+            artifacts/linux/*.deb
+            artifacts/linux/*.AppImage
+            artifacts/linux/*.tar.gz
+            artifacts/linux/*.sig
+            artifacts/latest.json
+            artifacts/SHA256SUMS
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

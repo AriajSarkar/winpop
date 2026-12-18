@@ -1,0 +1,23 @@
+# WinPop — Root Cargo workspace (telemetry crate, Task Manager, desktop apps & setup tools).
+# All members share /target via .cargo/config.toml.
+
+[workspace]
+members = [
+  "crates/winpop-telemetry",
+  "apps/winpop-taskmgr/src-tauri",
+]
+resolver = "2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Fast optimized profile for quick iterative release testing (no fat LTO)
+[profile.release-test]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
