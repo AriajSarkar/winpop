@@ -13,6 +13,9 @@
     "lint": "bun run scripts/build.ts lint",
     "test": "bun run scripts/build.ts test",
     "verify": "bun run scripts/build.ts verify",
+    "versions": "bun run scripts/versions.ts list",
+    "versions:check": "bun run scripts/versions.ts check",
+    "versions:sync": "bun run scripts/versions.ts sync",
     "clean:out": "bun run scripts/build.ts clean"
   }
 }

@@ -1,0 +1,10 @@
+# WinPop — Single Source of Truth for App Versions
+#
+# Edit a version here, then run:
+#   bun run versions:sync
+#
+# Verify every package manifest, lockfile, and README matches:
+#   bun run versions:check
+
+[apps]
+task-manager = "0.1.1"

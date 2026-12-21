@@ -37,10 +37,11 @@ jobs:
           fi
           TAG="${GITHUB_REF#refs/tags/}"
           TAG_VER="${TAG#v}"
+          ROOT_VER="$(python3 -c 'import tomllib; print(tomllib.load(open("VERSIONS.toml","rb"))["apps"]["task-manager"])')"
           CONF_VER="$(jq -r '.version' apps/winpop-taskmgr/src-tauri/tauri.conf.json)"
           PKG_VER="$(jq -r '.version' apps/winpop-taskmgr/package.json)"
-          if [ "$TAG_VER" != "$CONF_VER" ] || [ "$TAG_VER" != "$PKG_VER" ]; then
-            echo "::error::Version mismatch: tag=$TAG_VER tauri.conf=$CONF_VER package.json=$PKG_VER"
+          if [ "$TAG_VER" != "$ROOT_VER" ] || [ "$TAG_VER" != "$CONF_VER" ] || [ "$TAG_VER" != "$PKG_VER" ]; then
+            echo "::error::Version mismatch: tag=$TAG_VER VERSIONS.toml=$ROOT_VER tauri.conf=$CONF_VER package.json=$PKG_VER"
             exit 1
           fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"

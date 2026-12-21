@@ -55,8 +55,8 @@ out/release/
 │   ├── Task Manager                          # Standalone optimized Linux ELF executable
 │   └── verify_live                           # Kernel telemetry invariant checker
 └── bundles/
-    ├── winpop-taskmgr_0.1.0_amd64.deb        # Native Pop!_OS / Ubuntu 26.04 package
-    ├── winpop-taskmgr-0.1.0-linux-x86_64.tar.gz  # Portable user-space tarball + install/uninstall scripts
+    ├── task-manager_0.1.0_amd64.deb        # Native Pop!_OS / Ubuntu 26.04 package
+    ├── task-manager-0.1.0-linux-x86_64.tar.gz  # Portable user-space tarball + install/uninstall scripts
     └── SHA256SUMS                            # SHA-256 verification checksums for both bundles
 ```
 

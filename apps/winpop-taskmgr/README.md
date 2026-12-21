@@ -57,20 +57,20 @@ sha256sum --ignore-missing -c SHA256SUMS
 
 **Native `.deb` Package (Recommended — Pop!_OS / Ubuntu 26.04 LTS):**
 ```bash
-sudo apt install ./winpop-taskmgr_0.1.1_amd64.deb
+sudo apt install ./task-manager_0.1.1_amd64.deb
 ```
 *Note: if `apt` prints an `_apt` `Permission denied` notice for a local `.deb` inside `$HOME`, it is harmless and the install still succeeded.*
 
 **Portable AppImage:**
 ```bash
-chmod +x winpop-taskmgr-0.1.1-linux-x86_64.AppImage
-./winpop-taskmgr-0.1.1-linux-x86_64.AppImage
+chmod +x task-manager-0.1.1-linux-x86_64.AppImage
+./task-manager-0.1.1-linux-x86_64.AppImage
 ```
 
 **Portable `.tar.gz` (No `sudo` Required):**
 ```bash
-tar -xzf winpop-taskmgr-0.1.1-linux-x86_64.tar.gz
-cd winpop-taskmgr-0.1.1-linux-x86_64
+tar -xzf task-manager-0.1.1-linux-x86_64.tar.gz
+cd task-manager-0.1.1-linux-x86_64
 ./install.sh     # installs to ~/.local/bin + ~/.local/share
 ```
 
@@ -83,14 +83,14 @@ cd winpop-taskmgr-0.1.1-linux-x86_64
     2. Keep the matching private key file outside this repository (never commit `*.key` files) and add `TAURI_SIGNING_PRIVATE_KEY` plus `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` under **GitHub Repository Settings → Secrets and variables → Actions**.
     3. Push a matching semver tag (e.g. `git tag v0.1.0 && git push origin v0.1.0`); `.github/workflows/release.yml` validates the tag matches `tauri.conf.json` / `package.json`, builds `.deb`, `.AppImage`, and `.tar.gz`, generates `latest.json` (`linux-x86_64-deb`, `linux-x86_64-appimage`), and publishes checksummed GitHub Release assets.
 - **Manual update (`.deb` / `.AppImage` / `.tar.gz`):**
-  - **`.deb`:** Download the newer `.deb` and run `sudo apt install ./winpop-taskmgr_<version>_amd64.deb`.
+  - **`.deb`:** Download the newer `.deb` and run `sudo apt install ./task-manager_<version>_amd64.deb`.
   - **`.AppImage`:** Download the newer `.AppImage`, `chmod +x`, and replace the previous file.
   - **`.tar.gz`:** Extract the newer tarball and run `./install.sh` (overwrites the previous binary and desktop entry cleanly).
 
 ### 4. Uninstall
 - **`.deb`:**
   ```bash
-  sudo apt remove winpop-taskmgr
+  sudo apt remove task-manager
   ```
 - **`.AppImage`:** Delete the `.AppImage` file.
 - **`.tar.gz`:**

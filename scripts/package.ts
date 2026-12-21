@@ -18,7 +18,9 @@ const BUNDLES_DIR = join(ROOT, "out/release/bundles");
 const TAURI_CONF = join(ROOT, "apps/winpop-taskmgr/src-tauri/tauri.conf.json");
 
 const TAR_ONLY = process.argv.includes("--tar-only");
-const PKG_NAME = "winpop-taskmgr";
+const PKG_NAME = "task-manager";
+const BIN_NAME = "winpop-taskmgr";
+const DESKTOP_FILE = "Task Manager.desktop";
 const VERSION = (JSON.parse(readFileSync(TAURI_CONF, "utf8")) as { version: string }).version;
 const ARCH = "amd64";
 const DEB_FILE = `${PKG_NAME}_${VERSION}_${ARCH}.deb`;
@@ -180,13 +182,13 @@ try {
       chmodSync(dir, 0o755);
     }
 
-    copyWithMode(RELEASE_BIN, join(debBinDir, PKG_NAME), 0o755);
+    copyWithMode(RELEASE_BIN, join(debBinDir, BIN_NAME), 0o755);
     writeFileSync(
-      join(debAppsDir, `${PKG_NAME}.desktop`),
-      DESKTOP_ENTRY(PKG_NAME),
+      join(debAppsDir, DESKTOP_FILE),
+      DESKTOP_ENTRY(BIN_NAME),
       "utf8",
     );
-    chmodSync(join(debAppsDir, `${PKG_NAME}.desktop`), 0o644);
+    chmodSync(join(debAppsDir, DESKTOP_FILE), 0o644);
     copyWithMode(join(ICONS_DIR, "32x32.png"), join(debIconBase, "32x32/apps/winpop-taskmgr.png"), 0o644);
     copyWithMode(join(ICONS_DIR, "128x128.png"), join(debIconBase, "128x128/apps/winpop-taskmgr.png"), 0o644);
     copyWithMode(join(ICONS_DIR, "128x128@2x.png"), join(debIconBase, "256x256/apps/winpop-taskmgr.png"), 0o644);

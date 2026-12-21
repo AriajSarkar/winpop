@@ -46,6 +46,7 @@ winpop/
 ├── README.md                  # Vision, roadmap, build & caching guide
 ├── LICENSE                    # GNU General Public License v3.0
 ├── NOTICE                     # Copyright & GPLv3 attribution notice (AriajSarkar)
+├── VERSIONS.toml              # Single source of truth for all app versions
 ├── build.toml                 # Single source of truth for builds & local-only caching
 ├── Cargo.toml                 # Root Rust workspace (shared ./target)
 ├── .cargo/config.toml         # Local compiler cache configuration
@@ -56,6 +57,7 @@ winpop/
 │   └── winpop-taskmgr/        # Task Manager (Tauri 2 + React 19 + TypeScript + Tailwind v4)
 │       └── README.md          # App screenshots, telemetry specs, and install steps
 ├── scripts/
+│   ├── versions.ts                   # Reads VERSIONS.toml (list, check, sync across manifests)
 │   ├── build.ts                      # Reads build.toml (dev, release-test, release, verify)
 │   ├── package.ts                    # Local .deb, portable .tar.gz, and SHA256SUMS packager
 │   ├── build-linux.sh                # Tauri .deb/.AppImage bundle build & normalization
@@ -118,6 +120,9 @@ bun run package        # Build local offline .deb, .tar.gz, and SHA256SUMS -> ou
 bun run package:linux  # Build signed Tauri .deb + .AppImage -> out/release/bundles/
 bun run package:appimage # Build signed Tauri .AppImage -> out/release/bundles/
 bun run verify         # fmt, clippy (-D warnings), Rust/UI tests, live telemetry, build
+bun run versions       # Print all app versions from VERSIONS.toml
+bun run versions:sync  # Propagate VERSIONS.toml to manifests, build.toml, Cargo.lock & READMEs
+bun run versions:check # Fail if any manifest drifts from VERSIONS.toml
 bun run clean:out      # Delete out/ while keeping local ./target cache
 ```
 

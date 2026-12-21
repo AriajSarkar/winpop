@@ -66,8 +66,10 @@ jobs:
           bun run test
           bun run build
 
-      - name: Release script checks
-        run: bun test scripts/
+      - name: Release script and version checks
+        run: |
+          bun run versions:check
+          bun test scripts/
 
       - name: Rust format, clippy, and tests
         run: |

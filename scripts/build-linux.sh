@@ -37,8 +37,8 @@ copy_signed_bundle() {
   local ext="$2"
   local dest_name=""
   case "$ext" in
-    deb) dest_name="winpop-taskmgr_${VERSION}_amd64.deb" ;;
-    AppImage) dest_name="winpop-taskmgr-${VERSION}-linux-x86_64.AppImage" ;;
+    deb) dest_name="task-manager_${VERSION}_amd64.deb" ;;
+    AppImage) dest_name="task-manager-${VERSION}-linux-x86_64.AppImage" ;;
     *) dest_name="$(basename "$src" | tr ' ' '-')" ;;
   esac
   cp -f "$src" "$OUT_BUNDLES/$dest_name"

@@ -189,7 +189,9 @@ fn write_if_changed(path: &std::path::Path, bytes: &[u8]) {
 }
 
 pub fn ensure_xdg_desktop_icon() {
-    if std::path::Path::new("/usr/share/applications/winpop-taskmgr.desktop").exists() {
+    if std::path::Path::new("/usr/share/applications/Task Manager.desktop").exists()
+        || std::path::Path::new("/usr/share/applications/winpop-taskmgr.desktop").exists()
+    {
         return;
     }
     if let Ok(exe) = env::current_exe() {
