@@ -66,11 +66,15 @@ cat > "$OUT_DIR/index.html" <<EOF
 </head>
 <body>
   <h1>WinPop APT Repository</h1>
-  <p>Install and update <strong>Task Manager</strong> (<code>winpop-taskmgr</code>) and <strong>Updates</strong> (<code>winpop-updates</code>) via <code>apt</code> on Pop!_OS / Ubuntu 24.04–26.04 (<code>amd64</code>).</p>
+  <p>Install and update <strong>Task Manager</strong> (<code>winpop-taskmgr</code>) or <strong>Updates</strong> (<code>winpop-updates</code>) via <code>apt</code> on Pop!_OS / Ubuntu 24.04–26.04 (<code>amd64</code>).</p>
+  <p><strong>1. Add the repository once:</strong></p>
   <pre>curl -fsSL ${REPO_URL}/winpop.gpg | sudo tee /etc/apt/keyrings/winpop.gpg &gt; /dev/null
 echo "deb [signed-by=/etc/apt/keyrings/winpop.gpg arch=amd64] ${REPO_URL} stable main" | sudo tee /etc/apt/sources.list.d/winpop.list &gt; /dev/null
-sudo apt update
-sudo apt install winpop-taskmgr winpop-updates</pre>
+sudo apt update</pre>
+  <p><strong>2. Install Task Manager:</strong></p>
+  <pre>sudo apt install winpop-taskmgr</pre>
+  <p><strong>Or install Updates:</strong></p>
+  <pre>sudo apt install winpop-updates</pre>
   <p>Source &amp; releases: <a href="https://github.com/AriajSarkar/winpop">github.com/AriajSarkar/winpop</a></p>
 </body>
 </html>
