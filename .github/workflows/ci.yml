@@ -2,8 +2,16 @@ name: CI
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main]
+    paths-ignore:
+      - "**/*.md"
+      - "LICENSE"
+      - "NOTICE"
   pull_request:
+    paths-ignore:
+      - "**/*.md"
+      - "LICENSE"
+      - "NOTICE"
 
 # Lean caching: saves on main pushes only so PRs reuse the warm cache without
 # filling the 10 GB per-repository GitHub Actions cache quota.

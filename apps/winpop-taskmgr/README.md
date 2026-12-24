@@ -55,7 +55,7 @@ sha256sum --ignore-missing -c SHA256SUMS
 
 ### 2. Install
 
-**Via APT Repository (Recommended once enabled — Pop!_OS / Ubuntu 26.04 LTS):**
+**Via APT Repository (Recommended — Pop!_OS / Ubuntu 26.04 LTS):**
 ```bash
 curl -fsSL https://ariajsarkar.github.io/winpop/winpop.gpg | sudo tee /etc/apt/keyrings/winpop.gpg > /dev/null
 echo "deb [signed-by=/etc/apt/keyrings/winpop.gpg arch=amd64] https://ariajsarkar.github.io/winpop stable main" | sudo tee /etc/apt/sources.list.d/winpop.list > /dev/null
@@ -87,10 +87,6 @@ cd winpop-taskmgr-0.1.3-linux-x86_64
 - **In-app signed updater (`Settings → Software updates`):**
   - Uses `tauri-plugin-updater` (`rustls-tls`, HTTPS-only endpoint at `releases/download/taskmgr-latest/latest.json`, **Minisign** signature verification inside Rust — raw updater permissions are never exposed to the WebView).
   - `.deb` installs verify the Minisign signature, install via `pkexec dpkg -i`, and prompt to click **Restart now** (`restart_app`); `.AppImage` installs atomically swap in place before restarting.
-  - **Release signing secrets (GitHub maintainer setup):**
-    1. `plugins.updater.pubkey` is already configured in `apps/winpop-taskmgr/src-tauri/tauri.conf.json`.
-    2. Keep the matching private key file outside this repository (never commit `*.key` files) and add `TAURI_SIGNING_PRIVATE_KEY` plus `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` under **GitHub Repository Settings → Secrets and variables → Actions**.
-    3. Push a matching semver tag (e.g. `git tag taskmgr-v0.1.3 && git push origin taskmgr-v0.1.3`); `.github/workflows/release.yml` validates the tag matches `VERSIONS.toml` / `tauri.conf.json` / `package.json`, builds `.deb`, `.AppImage`, and `.tar.gz`, updates rolling `taskmgr-latest/latest.json`, and publishes checksummed GitHub Release assets.
 - **Manual update (`.deb` / `.AppImage` / `.tar.gz`):**
   - **`.deb`:** Download the newer `.deb` and run `sudo apt install ./winpop-taskmgr_<version>_amd64.deb`.
   - **`.AppImage`:** Download the newer `.AppImage`, `chmod +x`, and replace the previous file.
