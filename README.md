@@ -123,7 +123,7 @@ Each WinPop application ships standard Linux packages (`.deb`, `.AppImage`, port
        ```bash
        sudo apt install winpop-updates
        ```
-  *(Launcher display names remain **Task Manager** and **Updates**; the `winpop-` prefix prevents APT package name collisions. Maintainer setup: add `APT_GPG_PRIVATE_KEY` + optional `APT_GPG_PASSPHRASE` Actions secrets and set GitHub Pages source to `gh-pages` — `.github/workflows/publish-apt.yml` skips gracefully until configured.)*
+  *(Launcher display names remain **Task Manager** and **Updates**; the `winpop-` prefix prevents APT package name collisions.)*
 - **Task Manager (`winpop-taskmgr`):** [Download, Install, Update & Uninstall](apps/winpop-taskmgr/README.md#download-install-update--uninstall)
 - **Updates (`winpop-updates`):** [Download, Install, Update & Uninstall](apps/winpop-updater/README.md#download-install-update--uninstall)
 - **Independent Tagged Releases:** Normal commits and PRs only run `ci.yml` (never release builds). Tagging `taskmgr-v*.*.*` releases **Task Manager** only via [.github/workflows/release.yml](.github/workflows/release.yml) (`taskmgr-latest/latest.json`, `make_latest: "false"`); tagging `updates-v*.*.*` releases **Updates** only via [.github/workflows/release-updates.yml](.github/workflows/release-updates.yml) (`updates-latest/updates-latest.json`, `make_latest: "false"`).
