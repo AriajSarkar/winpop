@@ -1,22 +1,15 @@
+import appIcon from "@/assets/app-icon.png";
 import { getCachedIcon } from "@/hooks/useAppIcons";
 import type { ProcessCategory } from "@/types/telemetry";
 
 export function TaskManagerBrandIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 shrink-0" aria-hidden="true">
-      <rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#18253f" stroke="#3b527e" strokeWidth="1" />
-      <rect x="3.5" y="5.5" width="17" height="14" rx="2.5" fill="#090f1b" />
-      <circle cx="5" cy="3.5" r="0.9" fill="#38bdf8" />
-      <polyline
-        fill="none"
-        stroke="#38bdf8"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        points="4.8,14.8 7.5,14.8 9.2,9.2 11.6,17.2 14,11 16,13.6 19.2,13.6"
-      />
-      <circle cx="19.2" cy="13.6" r="1.2" fill="#2dd4bf" />
-    </svg>
+    <img
+      src={appIcon}
+      alt=""
+      draggable={false}
+      className="h-5 w-5 shrink-0 object-contain"
+    />
   );
 }
 

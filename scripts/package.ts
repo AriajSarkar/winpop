@@ -49,12 +49,13 @@ DATA_DIR="\${XDG_DATA_HOME:-\$HOME/.local/share}"
 
 mkdir -p "$BIN_DIR" \\
   "$DATA_DIR/applications" \\
-  "$DATA_DIR/icons/hicolor/scalable/apps" \\
+  "$DATA_DIR/icons/hicolor/32x32/apps" \\
   "$DATA_DIR/icons/hicolor/128x128/apps" \\
   "$DATA_DIR/icons/hicolor/256x256/apps"
 
+rm -f "$DATA_DIR/icons/hicolor/scalable/apps/winpop-taskmgr.svg"
 install -m 755 "$SCRIPT_DIR/Task Manager" "$BIN_DIR/winpop-taskmgr"
-install -m 644 "$SCRIPT_DIR/winpop-taskmgr.svg" "$DATA_DIR/icons/hicolor/scalable/apps/winpop-taskmgr.svg"
+install -m 644 "$SCRIPT_DIR/winpop-taskmgr-32.png" "$DATA_DIR/icons/hicolor/32x32/apps/winpop-taskmgr.png"
 install -m 644 "$SCRIPT_DIR/winpop-taskmgr-128.png" "$DATA_DIR/icons/hicolor/128x128/apps/winpop-taskmgr.png"
 install -m 644 "$SCRIPT_DIR/winpop-taskmgr-256.png" "$DATA_DIR/icons/hicolor/256x256/apps/winpop-taskmgr.png"
 
@@ -84,6 +85,7 @@ DATA_DIR="\${XDG_DATA_HOME:-\$HOME/.local/share}"
 rm -f "$BIN_DIR/winpop-taskmgr" \\
   "$DATA_DIR/applications/winpop-taskmgr.desktop" \\
   "$DATA_DIR/icons/hicolor/scalable/apps/winpop-taskmgr.svg" \\
+  "$DATA_DIR/icons/hicolor/32x32/apps/winpop-taskmgr.png" \\
   "$DATA_DIR/icons/hicolor/128x128/apps/winpop-taskmgr.png" \\
   "$DATA_DIR/icons/hicolor/256x256/apps/winpop-taskmgr.png"
 
@@ -192,7 +194,6 @@ try {
     copyWithMode(join(ICONS_DIR, "32x32.png"), join(debIconBase, "32x32/apps/winpop-taskmgr.png"), 0o644);
     copyWithMode(join(ICONS_DIR, "128x128.png"), join(debIconBase, "128x128/apps/winpop-taskmgr.png"), 0o644);
     copyWithMode(join(ICONS_DIR, "128x128@2x.png"), join(debIconBase, "256x256/apps/winpop-taskmgr.png"), 0o644);
-    copyWithMode(join(ICONS_DIR, "winpop-taskmgr.svg"), join(debIconBase, "scalable/apps/winpop-taskmgr.svg"), 0o644);
 
     const installedKiB = Math.ceil(dirSizeBytes(join(debRoot, "usr")) / 1024);
     const control = `Package: ${PKG_NAME}
@@ -223,7 +224,7 @@ Description: Windows 11-style Task Manager for Pop!_OS COSMIC
   chmodSync(tarAppDir, 0o755);
 
   copyWithMode(RELEASE_BIN, join(tarAppDir, "Task Manager"), 0o755);
-  copyWithMode(join(ICONS_DIR, "winpop-taskmgr.svg"), join(tarAppDir, "winpop-taskmgr.svg"), 0o644);
+  copyWithMode(join(ICONS_DIR, "32x32.png"), join(tarAppDir, "winpop-taskmgr-32.png"), 0o644);
   copyWithMode(join(ICONS_DIR, "128x128.png"), join(tarAppDir, "winpop-taskmgr-128.png"), 0o644);
   copyWithMode(join(ICONS_DIR, "128x128@2x.png"), join(tarAppDir, "winpop-taskmgr-256.png"), 0o644);
   writeFileSync(join(tarAppDir, "winpop-taskmgr.desktop"), DESKTOP_ENTRY("winpop-taskmgr"), "utf8");
