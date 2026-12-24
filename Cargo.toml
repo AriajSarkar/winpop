@@ -4,7 +4,9 @@
 [workspace]
 members = [
   "crates/winpop-telemetry",
+  "crates/winpop-updates",
   "apps/winpop-taskmgr/src-tauri",
+  "apps/winpop-updater/src-tauri",
 ]
 resolver = "2"
 

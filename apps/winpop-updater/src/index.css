@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --wup-mica: #18191c;
+  --wup-surface: #202126;
+  --wup-card: #282a30;
+  --wup-hover: rgba(255, 255, 255, 0.06);
+  --wup-selected: rgba(96, 205, 255, 0.16);
+  --wup-border: #3a3d47;
+  --wup-border-subtle: rgba(255, 255, 255, 0.09);
+  --wup-ink: #f3f4f6;
+  --wup-muted: #b3b9c5;
+  --wup-faint: #949ba8;
+  --wup-accent: #60cdff;
+  --wup-accent-strong: #0078d4;
+  --wup-accent-fg: #ffffff;
+  --wup-danger: #f87171;
+  --wup-danger-bg: rgba(248, 113, 113, 0.12);
+  --wup-danger-border: rgba(248, 113, 113, 0.35);
+  --wup-danger-ink: #fca5a5;
+  --wup-success: #4ade80;
+  --wup-success-bg: rgba(74, 222, 128, 0.14);
+  --wup-success-ink: #86efac;
+  --wup-warn: #fbbf24;
+  --wup-warn-bg: rgba(251, 191, 36, 0.12);
+  --wup-warn-border: rgba(251, 191, 36, 0.35);
+  --wup-warn-ink: #fde68a;
+  --wup-info-bg: rgba(96, 205, 255, 0.12);
+  --wup-info-border: rgba(96, 205, 255, 0.35);
+  --wup-info-ink: #7dd3fc;
+  --wup-scrollbar: rgba(148, 163, 184, 0.3);
+  --wup-scrollbar-hover: rgba(148, 163, 184, 0.55);
+  --wup-terminal-bg: #111318;
+  --wup-terminal-fg: #e2e8f0;
+  --wup-terminal-muted: #94a3b8;
+  --wup-terminal-border: rgba(255, 255, 255, 0.09);
+  --wup-terminal-accent: #7dd3fc;
+  --wup-terminal-success: #86efac;
+  --wup-terminal-danger: #fca5a5;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --wup-mica: #f1f3f6;
+  --wup-surface: #ffffff;
+  --wup-card: #f7f8fa;
+  --wup-hover: rgba(15, 23, 42, 0.05);
+  --wup-selected: rgba(0, 120, 212, 0.12);
+  --wup-border: #d8dce3;
+  --wup-border-subtle: rgba(15, 23, 42, 0.09);
+  --wup-ink: #111827;
+  --wup-muted: #475569;
+  --wup-faint: #5b6472;
+  --wup-accent: #0067c0;
+  --wup-accent-strong: #0067c0;
+  --wup-accent-fg: #ffffff;
+  --wup-danger: #dc2626;
+  --wup-danger-bg: rgba(220, 38, 38, 0.08);
+  --wup-danger-border: rgba(220, 38, 38, 0.28);
+  --wup-danger-ink: #b91c1c;
+  --wup-success: #15803d;
+  --wup-success-bg: rgba(21, 128, 61, 0.1);
+  --wup-success-ink: #166534;
+  --wup-warn: #b45309;
+  --wup-warn-bg: rgba(217, 119, 6, 0.1);
+  --wup-warn-border: rgba(217, 119, 6, 0.3);
+  --wup-warn-ink: #92400e;
+  --wup-info-bg: rgba(0, 103, 192, 0.09);
+  --wup-info-border: rgba(0, 103, 192, 0.28);
+  --wup-info-ink: #075985;
+  --wup-scrollbar: rgba(100, 116, 139, 0.32);
+  --wup-scrollbar-hover: rgba(100, 116, 139, 0.56);
+  --wup-terminal-bg: #141821;
+  --wup-terminal-fg: #e5e7eb;
+  --wup-terminal-muted: #9ca3af;
+  --wup-terminal-border: rgba(255, 255, 255, 0.14);
+  --wup-terminal-accent: #7dd3fc;
+  --wup-terminal-success: #86efac;
+  --wup-terminal-danger: #fca5a5;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--wup-mica);
+  color: var(--wup-ink);
+  font-family: "Selawik", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--wup-accent);
+  outline-offset: 1px;
+}
+
+@keyframes wup-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translate3d(0, -3px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wup-fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wup-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.wup-view-enter {
+  animation: wup-fade-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wup-pop {
+  animation: wup-pop-in 130ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wup-progress-indeterminate {
+  width: 34%;
+  animation: wup-indeterminate 1.2s ease-in-out infinite;
+}
+
+.wup-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.wup-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.wup-scroll::-webkit-scrollbar-thumb {
+  background: var(--wup-scrollbar);
+  border-radius: 999px;
+}
+
+.wup-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--wup-scrollbar-hover);
+}
+
+.wup-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wup-view-enter,
+  .wup-pop,
+  .wup-progress-indeterminate,
+  .animate-spin,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
