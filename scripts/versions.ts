@@ -17,7 +17,7 @@ export const VERSION_TARGETS: Record<string, VersionTarget[]> = {
     { file: "apps/winpop-taskmgr/src-tauri/Cargo.toml", kind: "cargo-package" },
     { file: "crates/winpop-telemetry/Cargo.toml", kind: "cargo-package" },
     { file: "build.toml", kind: "build-toml-app", match: "winpop-taskmgr" },
-    { file: "apps/winpop-taskmgr/README.md", kind: "readme-artifacts", match: "task-manager" },
+    { file: "apps/winpop-taskmgr/README.md", kind: "readme-artifacts", match: "winpop-taskmgr" },
   ],
   updates: [
     { file: "apps/winpop-updater/package.json", kind: "json" },
@@ -25,7 +25,7 @@ export const VERSION_TARGETS: Record<string, VersionTarget[]> = {
     { file: "apps/winpop-updater/src-tauri/Cargo.toml", kind: "cargo-package" },
     { file: "crates/winpop-updates/Cargo.toml", kind: "cargo-package" },
     { file: "build.toml", kind: "build-toml-app", match: "winpop-updater" },
-    { file: "apps/winpop-updater/README.md", kind: "readme-artifacts", match: "updates" },
+    { file: "apps/winpop-updater/README.md", kind: "readme-artifacts", match: "winpop-updates" },
   ],
 };
 

@@ -57,40 +57,40 @@ sha256sum --ignore-missing -c SHA256SUMS
 
 **Native `.deb` Package (Recommended — Pop!_OS / Ubuntu 26.04 LTS):**
 ```bash
-sudo apt install ./task-manager_0.1.2_amd64.deb
+sudo apt install ./winpop-taskmgr_0.1.3_amd64.deb
 ```
-*Note: if `apt` prints an `_apt` `Permission denied` notice for a local `.deb` inside `$HOME`, it is harmless and the install still succeeded.*
+*Note: Debian package `winpop-taskmgr` installs with launcher name **Task Manager** and cleanly replaces older `task-manager` installs. If `apt` prints an `_apt` `Permission denied` notice for a local `.deb` inside `$HOME`, it is harmless and the install still succeeded.*
 
 **Portable AppImage:**
 ```bash
-chmod +x task-manager-0.1.2-linux-x86_64.AppImage
-./task-manager-0.1.2-linux-x86_64.AppImage
+chmod +x winpop-taskmgr-0.1.3-linux-x86_64.AppImage
+./winpop-taskmgr-0.1.3-linux-x86_64.AppImage
 ```
 
 **Portable `.tar.gz` (No `sudo` Required):**
 ```bash
-tar -xzf task-manager-0.1.2-linux-x86_64.tar.gz
-cd task-manager-0.1.2-linux-x86_64
+tar -xzf winpop-taskmgr-0.1.3-linux-x86_64.tar.gz
+cd winpop-taskmgr-0.1.3-linux-x86_64
 ./install.sh     # installs to ~/.local/bin + ~/.local/share
 ```
 
 ### 3. Update
 - **In-app signed updater (`Settings → Software updates`):**
-  - Uses `tauri-plugin-updater` (`rustls-tls`, HTTPS-only endpoints, **Minisign** signature verification inside Rust — raw updater permissions are never exposed to the WebView).
+  - Uses `tauri-plugin-updater` (`rustls-tls`, HTTPS-only endpoint at `releases/download/taskmgr-latest/latest.json`, **Minisign** signature verification inside Rust — raw updater permissions are never exposed to the WebView).
   - `.deb` installs verify the Minisign signature, install via `pkexec dpkg -i`, and prompt to click **Restart now** (`restart_app`); `.AppImage` installs atomically swap in place before restarting.
   - **Release signing secrets (GitHub maintainer setup):**
     1. `plugins.updater.pubkey` is already configured in `apps/winpop-taskmgr/src-tauri/tauri.conf.json`.
     2. Keep the matching private key file outside this repository (never commit `*.key` files) and add `TAURI_SIGNING_PRIVATE_KEY` plus `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` under **GitHub Repository Settings → Secrets and variables → Actions**.
-    3. Push a matching semver tag (e.g. `git tag v0.1.0 && git push origin v0.1.0`); `.github/workflows/release.yml` validates the tag matches `tauri.conf.json` / `package.json`, builds `.deb`, `.AppImage`, and `.tar.gz`, generates `latest.json` (`linux-x86_64-deb`, `linux-x86_64-appimage`), and publishes checksummed GitHub Release assets.
+    3. Push a matching semver tag (e.g. `git tag taskmgr-v0.1.3 && git push origin taskmgr-v0.1.3`); `.github/workflows/release.yml` validates the tag matches `VERSIONS.toml` / `tauri.conf.json` / `package.json`, builds `.deb`, `.AppImage`, and `.tar.gz`, updates rolling `taskmgr-latest/latest.json`, and publishes checksummed GitHub Release assets.
 - **Manual update (`.deb` / `.AppImage` / `.tar.gz`):**
-  - **`.deb`:** Download the newer `.deb` and run `sudo apt install ./task-manager_<version>_amd64.deb`.
+  - **`.deb`:** Download the newer `.deb` and run `sudo apt install ./winpop-taskmgr_<version>_amd64.deb`.
   - **`.AppImage`:** Download the newer `.AppImage`, `chmod +x`, and replace the previous file.
   - **`.tar.gz`:** Extract the newer tarball and run `./install.sh` (overwrites the previous binary and desktop entry cleanly).
 
 ### 4. Uninstall
 - **`.deb`:**
   ```bash
-  sudo apt remove task-manager
+  sudo apt remove winpop-taskmgr
   ```
 - **`.AppImage`:** Delete the `.AppImage` file.
 - **`.tar.gz`:**

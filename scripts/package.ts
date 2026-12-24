@@ -18,7 +18,7 @@ const BUNDLES_DIR = join(ROOT, "out/release/bundles");
 const TAURI_CONF = join(ROOT, "apps/winpop-taskmgr/src-tauri/tauri.conf.json");
 
 const TAR_ONLY = process.argv.includes("--tar-only");
-const PKG_NAME = "task-manager";
+const PKG_NAME = "winpop-taskmgr";
 const BIN_NAME = "winpop-taskmgr";
 const DESKTOP_FILE = "Task Manager.desktop";
 const VERSION = (JSON.parse(readFileSync(TAURI_CONF, "utf8")) as { version: string }).version;
@@ -202,6 +202,9 @@ Section: utils
 Priority: optional
 Architecture: ${ARCH}
 Installed-Size: ${installedKiB}
+Provides: task-manager
+Replaces: task-manager
+Conflicts: task-manager
 Depends: libwebkit2gtk-4.1-0, libjavascriptcoregtk-4.1-0, libgtk-3-0t64, libsoup-3.0-0, libdbus-1-3, libcairo2, libglib2.0-0t64, libgdk-pixbuf-2.0-0
 Maintainer: WinPop Contributors <noreply@example.com>
 Description: Windows 11-style Task Manager for Pop!_OS COSMIC

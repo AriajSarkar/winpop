@@ -1,9 +1,9 @@
-name: Release
+name: Release Task Manager
 
 on:
   push:
     tags:
-      - "v*.*.*"
+      - "taskmgr-v*.*.*"
 
 permissions:
   contents: read
@@ -11,9 +11,6 @@ permissions:
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: 0
-  RUSTC_WRAPPER: sccache
-  SCCACHE_GHA_ENABLED: "true"
-  SCCACHE_IDLE_TIMEOUT: "0"
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
 jobs:
@@ -26,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Verify signing key and tag match app version
+      - name: Verify signing key and tag match task-manager version
         id: meta
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
@@ -36,7 +33,7 @@ jobs:
             exit 1
           fi
           TAG="${GITHUB_REF#refs/tags/}"
-          TAG_VER="${TAG#v}"
+          TAG_VER="${TAG#taskmgr-v}"
           ROOT_VER="$(python3 -c 'import tomllib; print(tomllib.load(open("VERSIONS.toml","rb"))["apps"]["task-manager"])')"
           CONF_VER="$(jq -r '.version' apps/winpop-taskmgr/src-tauri/tauri.conf.json)"
           PKG_VER="$(jq -r '.version' apps/winpop-taskmgr/package.json)"
@@ -48,7 +45,7 @@ jobs:
           echo "version=$TAG_VER" >> "$GITHUB_OUTPUT"
 
   build-linux:
-    name: Build Linux (${{ matrix.bundle }})
+    name: Build Task Manager Linux (${{ matrix.bundle }})
     needs: validate-tag
     runs-on: ubuntu-22.04
     timeout-minutes: 60
@@ -59,10 +56,10 @@ jobs:
       matrix:
         include:
           - bundle: deb
-            artifact_name: linux-deb
+            artifact_name: taskmgr-linux-deb
             tarball: "true"
           - bundle: appimage
-            artifact_name: linux-appimage
+            artifact_name: taskmgr-linux-appimage
             tarball: "false"
 
     steps:
@@ -81,7 +78,8 @@ jobs:
             patchelf \
             mold \
             pkg-config \
-            jq
+            jq \
+            dpkg-dev
 
       - uses: oven-sh/setup-bun@v2
 
@@ -89,25 +87,25 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('apps/winpop-taskmgr/bun.lock') }}
+          key: ${{ runner.os }}-bun-${{ hashFiles('apps/*/bun.lock') }}
           restore-keys: |
             ${{ runner.os }}-bun-
 
       - uses: dtolnay/rust-toolchain@stable
 
-      - uses: mozilla-actions/sccache-action@v0.0.10
-
       - uses: Swatinem/rust-cache@v2
         with:
-          shared-key: winpop-release-${{ matrix.bundle }}
-          cache-targets: false
+          shared-key: winpop-release
+          cache-targets: true
+          cache-workspace-crates: false
+          cache-on-failure: false
 
       - name: Install frontend dependencies
         working-directory: apps/winpop-taskmgr
         run: bun install --frozen-lockfile
 
       - name: Build & sign Linux bundle (${{ matrix.bundle }})
-        run: bash scripts/build-linux.sh "${{ matrix.bundle }}"
+        run: bash scripts/build-linux.sh "${{ matrix.bundle }}" task-manager
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
@@ -119,25 +117,18 @@ jobs:
           install -m 755 target/release/winpop-taskmgr "out/release/bin/Task Manager"
           bun run scripts/package.ts --tar-only
 
-      - name: sccache stats
-        run: sccache --show-stats || true
-
-      - name: Stop sccache
-        if: always()
-        run: sccache --stop-server || true
-
       - name: Upload Linux artifacts (${{ matrix.bundle }})
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact_name }}
           path: |
-            out/release/bundles/*.deb
-            out/release/bundles/*.AppImage
-            out/release/bundles/*.tar.gz
-            out/release/bundles/*.sig
+            out/release/bundles/winpop-taskmgr_*.deb
+            out/release/bundles/winpop-taskmgr-*.AppImage
+            out/release/bundles/winpop-taskmgr-*.tar.gz
+            out/release/bundles/winpop-taskmgr*.sig
 
   create-release:
-    name: Create GitHub Release
+    name: Create Task Manager GitHub Release
     needs: [validate-tag, build-linux]
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -152,13 +143,13 @@ jobs:
       - name: Download Linux deb + tarball
         uses: actions/download-artifact@v6
         with:
-          name: linux-deb
+          name: taskmgr-linux-deb
           path: artifacts/linux
 
       - name: Download Linux AppImage
         uses: actions/download-artifact@v6
         with:
-          name: linux-appimage
+          name: taskmgr-linux-appimage
           path: artifacts/linux
 
       - name: Generate updater manifest and checksums
@@ -175,25 +166,26 @@ jobs:
           )
           sha256sum artifacts/latest.json | sed 's|artifacts/||' >> artifacts/SHA256SUMS
 
-      - name: Create GitHub Release
+      - name: Publish versioned Task Manager release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.validate-tag.outputs.tag }}
-          name: WinPop ${{ needs.validate-tag.outputs.tag }}
+          name: WinPop Task Manager ${{ needs.validate-tag.outputs.tag }}
           draft: false
           prerelease: false
+          make_latest: "false"
           generate_release_notes: true
           body: |
             ## Downloads (Linux x86_64)
 
-            - **Debian / Pop!_OS / Ubuntu (`.deb`)**: Recommended package with built-in signed auto-updates.
+            - **Debian / Pop!_OS / Ubuntu (`.deb`)**: Recommended package (`winpop-taskmgr`, replaces `task-manager`) with built-in signed auto-updates.
             - **AppImage (`.AppImage`)**: Portable single-file executable with built-in signed auto-updates.
             - **Portable Tarball (`.tar.gz`)**: Standalone binary archive with `install.sh` / `uninstall.sh`.
 
             ## Update Verification
 
-            - All updater installers include `.sig` Minisign signatures verified against the embedded public key inside `tauri.conf.json`.
-            - Checksums for every release artifact are published in `SHA256SUMS`.
+            - Signed `.sig` Minisign signatures verified against the embedded public key in `tauri.conf.json`.
+            - Checksums published in `SHA256SUMS`.
           files: |
             artifacts/linux/*.deb
             artifacts/linux/*.AppImage
@@ -203,3 +195,24 @@ jobs:
             artifacts/SHA256SUMS
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Update rolling taskmgr-latest manifest
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: taskmgr-latest
+          name: WinPop Task Manager (Latest Manifest)
+          draft: false
+          prerelease: false
+          make_latest: "false"
+          body: Rolling signed updater manifest for WinPop Task Manager (points to `${{ needs.validate-tag.outputs.tag }}`).
+          files: |
+            artifacts/latest.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish-apt:
+    needs: create-release
+    permissions:
+      contents: write
+    uses: ./.github/workflows/publish-apt.yml
+    secrets: inherit

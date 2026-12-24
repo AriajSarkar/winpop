@@ -1,6 +1,6 @@
 [package]
 name = "winpop-updater"
-version = "0.1.0"
+version = "0.1.1"
 description = "Windows 11-style unified Updates manager for Pop!_OS COSMIC"
 authors = ["AriajSarkar"]
 edition = "2021"

@@ -40,8 +40,8 @@ See the full showcase, password/safety guarantees, and install guide in **[apps/
 
 | Component | Status | Details |
 | --- | --- | --- |
-| **[Task Manager](apps/winpop-taskmgr/README.md)** (`winpop-taskmgr`) | **Ready (`v0.1.2`)** | Windows 11-style 8-tab monitor with live COSMIC theme sync, real app icons, single-instance lock, signed in-app updater, and `.deb` / `.AppImage` / `.tar.gz` packaging |
-| **[Updates](apps/winpop-updater/README.md)** (`winpop-updater`) | **Ready (`v0.1.0`)** | Windows 11-style unified updater for APT, Flatpak, firmware (`fwupd`/LVFS), and Snap with native Polkit auth, AC/dpkg/sleep guards, running-app restart alerts, categorized history, read-only terminal log, and signed self-updater |
+| **[Task Manager](apps/winpop-taskmgr/README.md)** (`winpop-taskmgr`) | **Ready (`v0.1.3`)** | Windows 11-style 8-tab monitor with live COSMIC theme sync, real app icons, single-instance lock, signed in-app updater, and `.deb` / `.AppImage` / `.tar.gz` packaging |
+| **[Updates](apps/winpop-updater/README.md)** (`winpop-updates`) | **Ready (`v0.1.1`)** | Windows 11-style unified updater for APT, Flatpak, firmware (`fwupd`/LVFS), and Snap with native Polkit auth, AC/dpkg/sleep guards, running-app restart alerts, categorized history, read-only terminal log, and signed self-updater |
 | **COSMIC Win11 Layout & Shortcuts** | Planned | Bottom centered taskbar, Start Menu, `Ctrl+Shift+Esc` binding, icons, cursors, and Frosted Glass theme profiles |
 | **Passkey / WebAuthn UX** | Planned | Centered approval prompts for TPM 2.0 / software FIDO2 / phone-QR `caBLEv2` passkeys |
 | **Setup & Rollback CLI** | Planned | Modular, reversible script to apply and restore COSMIC Win11 defaults cleanly |
@@ -72,16 +72,18 @@ winpop/
 │   ├── versions.ts                   # Reads VERSIONS.toml (list, check, sync across manifests)
 │   ├── build.ts                      # Reads build.toml (dev, release-test, release, verify)
 │   ├── package.ts                    # Local .deb, portable .tar.gz, and SHA256SUMS packager
-│   ├── build-linux.sh                # Tauri .deb/.AppImage bundle build & normalization (per app)
-│   ├── generate-updater-manifest.ts  # Generates signed latest.json updater manifest
+│   ├── build-linux.sh                # Tauri .deb/.AppImage build, control repack & signing
+│   ├── build-apt-repo.sh             # Builds GPG-signed static APT repository
+│   ├── generate-updater-manifest.ts  # Generates signed updater manifest JSON
 │   └── updater-signing-env.sh        # Loads updater signing env (or opt-in throwaway key)
 ├── .github/
 │   ├── ARCHITECTURE.md               # Architecture, packaging, and telemetry specification
 │   ├── assets/                       # Public README screenshots
 │   └── workflows/
 │       ├── ci.yml                    # CI verification with lean main-only caching (never releases)
-│       ├── release.yml               # Task Manager release (only on v*.*.* tags)
-│       └── release-updates.yml       # Updates release (only on updates-v*.*.* tags)
+│       ├── release.yml               # Task Manager release (only on taskmgr-v*.*.* tags)
+│       ├── release-updates.yml       # Updates release (only on updates-v*.*.* tags)
+│       └── publish-apt.yml           # Reusable signed APT repo publisher (GitHub Pages)
 ├── AGENTS.md                  # Shared repository coding rules (mirrored for AI tools)
 └── .agents/skills/            # Reusable skills (minimal-change, code-quality, frontend-design)
 ```
@@ -97,7 +99,7 @@ All build profiles, apps, and caching rules live in **[build.toml](build.toml)**
   - `dev` and `release-test` enable `CARGO_INCREMENTAL=1` for fast iterative rebuilds; `release` enables fat LTO and stripping.
   - Optional compiler cache: install `sccache` locally and export `RUSTC_WRAPPER=sccache`.
   - Vite and TypeScript incremental caches stay inside each app's local ignored directories (`node_modules/.vite`, `*.tsbuildinfo`).
-- **Lean CI caching:** [.github/workflows/ci.yml](.github/workflows/ci.yml) uses `Swatinem/rust-cache@v2` (`cache-targets: false`, saving on `main` pushes only) and `actions/cache@v5` for Bun's lockfile-keyed cache, while [.github/workflows/release.yml](.github/workflows/release.yml) uses `sccache` cleanly within GitHub's 10 GB per-repository quota.
+- **Lean CI caching:** [.github/workflows/ci.yml](.github/workflows/ci.yml) uses `Swatinem/rust-cache@v2` (`shared-key: winpop-ci`, `cache-targets: true`, `cache-workspace-crates: false`, saving on `main` pushes only) and `actions/cache@v5` for Bun's lockfile-keyed cache. Both release workflows share one `winpop-release` dependency cache (`ubuntu-22.04`) cleanly within GitHub's 10 GB per-repository quota.
 
 ---
 
@@ -105,9 +107,17 @@ All build profiles, apps, and caching rules live in **[build.toml](build.toml)**
 
 Each WinPop application ships standard Linux packages (`.deb`, `.AppImage`, portable `.tar.gz`, `latest.json`, and `SHA256SUMS`) and documents its exact steps in its own README:
 
+- **Direct APT Install (once GitHub Pages APT repo is enabled):**
+  ```bash
+  curl -fsSL https://ariajsarkar.github.io/winpop/winpop.gpg | sudo tee /etc/apt/keyrings/winpop.gpg > /dev/null
+  echo "deb [signed-by=/etc/apt/keyrings/winpop.gpg arch=amd64] https://ariajsarkar.github.io/winpop stable main" | sudo tee /etc/apt/sources.list.d/winpop.list > /dev/null
+  sudo apt update
+  sudo apt install winpop-taskmgr winpop-updates
+  ```
+  *(Launcher display names remain **Task Manager** and **Updates**; the `winpop-` prefix prevents APT package name collisions. Maintainer setup: add `APT_GPG_PRIVATE_KEY` + optional `APT_GPG_PASSPHRASE` Actions secrets and set GitHub Pages source to `gh-pages` — `.github/workflows/publish-apt.yml` skips gracefully until configured.)*
 - **Task Manager (`winpop-taskmgr`):** [Download, Install, Update & Uninstall](apps/winpop-taskmgr/README.md#download-install-update--uninstall)
-- **Updates (`winpop-updater`):** [Download, Install, Update & Uninstall](apps/winpop-updater/README.md#download-install-update--uninstall)
-- **Independent Tagged Releases:** Normal commits and PRs only run `ci.yml` (never release builds). Tagging `v*.*.*` releases **Task Manager** only via [.github/workflows/release.yml](.github/workflows/release.yml) (`latest.json`); tagging `updates-v*.*.*` releases **Updates** only via [.github/workflows/release-updates.yml](.github/workflows/release-updates.yml) (`updates-latest/updates-latest.json` with `make_latest: false` so Task Manager's latest URL is never hijacked).
+- **Updates (`winpop-updates`):** [Download, Install, Update & Uninstall](apps/winpop-updater/README.md#download-install-update--uninstall)
+- **Independent Tagged Releases:** Normal commits and PRs only run `ci.yml` (never release builds). Tagging `taskmgr-v*.*.*` releases **Task Manager** only via [.github/workflows/release.yml](.github/workflows/release.yml) (`taskmgr-latest/latest.json`, `make_latest: "false"`); tagging `updates-v*.*.*` releases **Updates** only via [.github/workflows/release-updates.yml](.github/workflows/release-updates.yml) (`updates-latest/updates-latest.json`, `make_latest: "false"`).
 - **Signed Updates:** Both apps ship hardened `tauri-plugin-updater` flows (`rustls-tls`, HTTPS-only, Minisign-verified in Rust, least-privilege capabilities, strict CSP).
 
 ---
