@@ -1,0 +1,43 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64
+Codename: stable
+Components: main
+Date: Thu, 24 Dec 2026 17:19:23 +0000
+Description: WinPop signed APT repository (Task Manager & Updates)
+Label: WinPop
+Origin: WinPop
+Suite: stable
+MD5Sum:
+ 5b9021e8c1ea147f9bcec38a9137b7c9              203 Release
+ 13872df7af04c925ed612cdd56553efb             1060 main/binary-amd64/Packages
+ 7729f963a4e2bd8ec5e2d788279faf9a              572 main/binary-amd64/Packages.gz
+SHA1:
+ d9be417f9b70dcd715b840d95c475607c847bfa7              203 Release
+ 6eabc4b658c37c37097ac6b853bef24fb437ace0             1060 main/binary-amd64/Packages
+ 2292f6f56b576fb30426539c6668a8e76d8835cf              572 main/binary-amd64/Packages.gz
+SHA256:
+ 950a6033d85ff563bdd873e686cd5077105d8e135d33df243eeffa330bc304a3              203 Release
+ 51ef1d9ec9f8a4682d9482610257a95dddeedf45781bbddc852acd12ab871565             1060 main/binary-amd64/Packages
+ 2ed26864c82cf85cdaf8e004ea866ab103ddb437f7d03de196195687871d492a              572 main/binary-amd64/Packages.gz
+SHA512:
+ 949008636077cad3a81d15b8eeee6ae4e7024ca440bd69d6dc784dd99a7da90ee1e98e3fad1714058146b7e96667d7483b02df6892154effa515553bc00d5031              203 Release
+ 980a909561a0f34539fe02dc2f5a5f5904426da0168566449ae8cebd9903dc39ac4becd41837e07c9e50c1ca70dc8a4276aae00cf1f253bff9fdb27c27b2e11d             1060 main/binary-amd64/Packages
+ 751b432f8eafa2f0c3ccb975ac730514e5d4127e06b4a5b2457b655acc65d881d16537b50a0e88b872e105a57b3b5d0bac092aa31066e19a1b4ebcf603d0e65b              572 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEcmIYjdgJ9sdk63h4wcqBPVASo4wFAmstVB0ACgkQwcqBPVAS
+o4zv5A/8C4u2WEx32OL+vQMp4Kku/p2LleCKSHh09kAGV2W7dKZbaegzjA/T4odS
+npnXgMYyc7wGk2ukxawKrE/GmYebjQh2x4ZAJwHL2uxHuCfZV1+tfzxDdw1vW1r9
+QgMIcc9volkIByAq0Zk5XZqrzrEoK1ShL3JpndmDIoZiEEec8TY/MzCgZZcemavI
+fo6zMmc94K4PElfb51XlNF8C7YhfBM1mjA8q3svOzJXoZu51W9rEITat/Ef8bwGT
+2iF0VLNvPJZeZ6R5UuFTDwUlSM028mQXFDgVDog0QeBa3DLtOe3OkGifYCj59vSW
+EtOLQMtOhAYjPWK3SeP3iebTUXDmOaJ0FpcVQikcQ8dcNhqUQo4MWXRbkD1z231x
+48BVWlLsq6JWM/hWc0PsTSUrzn6FqhOf9l8SHxkThhk5mhiUh0Qhtri1QhXskPq/
+DLwPa+W/2diGe7wVGVWc91z5P6sYKp1OxnM1y7iQ+2MSvIfTJtvSB6Yo1nqrHLK/
+u1hN5W69IieaW9AMQnMgSG8UKoYHgSUSMuVjYjzpD1q+D0h8V4l/Lj3JMQjKKlTW
+LT/5PAGfKlFljvxDncVsDptp5RuGTDnsx5Dg4Kcbw95zr+qQ3Xgl4H3AvlDlBJSa
+cBqAtrkMuPV8PacW8GjMLNjJHNzQZHhb0hEiMBcVSD8GIibwOtA=
+=twI2
+-----END PGP SIGNATURE-----
