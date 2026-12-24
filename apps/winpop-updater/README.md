@@ -67,7 +67,16 @@ sha256sum --ignore-missing -c SHA256SUMS
 
 ### 2. Install
 
-**Native `.deb` Package (Recommended — Pop!_OS / Ubuntu 26.04 LTS):**
+**Via APT Repository (Recommended once enabled — Pop!_OS / Ubuntu 26.04 LTS):**
+```bash
+curl -fsSL https://ariajsarkar.github.io/winpop/winpop.gpg | sudo tee /etc/apt/keyrings/winpop.gpg > /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/winpop.gpg arch=amd64] https://ariajsarkar.github.io/winpop stable main" | sudo tee /etc/apt/sources.list.d/winpop.list > /dev/null
+sudo apt update
+sudo apt install winpop-updates
+```
+*(Skip the first two lines if you already added the WinPop APT repository.)*
+
+**Native `.deb` Package (Direct Download):**
 ```bash
 sudo apt install ./winpop-updates_0.1.1_amd64.deb
 ```

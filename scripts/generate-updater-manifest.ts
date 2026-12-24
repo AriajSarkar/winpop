@@ -72,6 +72,10 @@ export function detectArch(filePath: string, os: "linux" | "windows" | "darwin")
   return os === "darwin" ? "aarch64" : "x86_64";
 }
 
+export function normalizeReleaseTag(rawTag: string): string {
+  return /^(?:[a-z0-9-]+-)?v/.test(rawTag) ? rawTag : `v${rawTag}`;
+}
+
 function encodeReleaseAsset(fileName: string): string {
   return encodeURIComponent(fileName).replaceAll("%20", "+");
 }
@@ -127,7 +131,7 @@ function main(): void {
   const repo = args.get("repo") ?? process.env.GITHUB_REPOSITORY ?? "AriajSarkar/winpop";
   const rawTag = args.get("tag") ?? process.env.GITHUB_REF_NAME ?? `v${conf.version}`;
   const version = (args.get("version") ?? rawTag).replace(/^v/, "");
-  const tag = rawTag.startsWith("v") ? rawTag : `v${rawTag}`;
+  const tag = normalizeReleaseTag(rawTag);
   const notes = args.get("notes") ?? process.env.RELEASE_NOTES;
 
   if (!repo || !version) {

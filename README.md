@@ -108,12 +108,21 @@ All build profiles, apps, and caching rules live in **[build.toml](build.toml)**
 Each WinPop application ships standard Linux packages (`.deb`, `.AppImage`, portable `.tar.gz`, `latest.json`, and `SHA256SUMS`) and documents its exact steps in its own README:
 
 - **Direct APT Install (once GitHub Pages APT repo is enabled):**
-  ```bash
-  curl -fsSL https://ariajsarkar.github.io/winpop/winpop.gpg | sudo tee /etc/apt/keyrings/winpop.gpg > /dev/null
-  echo "deb [signed-by=/etc/apt/keyrings/winpop.gpg arch=amd64] https://ariajsarkar.github.io/winpop stable main" | sudo tee /etc/apt/sources.list.d/winpop.list > /dev/null
-  sudo apt update
-  sudo apt install winpop-taskmgr winpop-updates
-  ```
+  1. Add the signed WinPop repository once:
+     ```bash
+     curl -fsSL https://ariajsarkar.github.io/winpop/winpop.gpg | sudo tee /etc/apt/keyrings/winpop.gpg > /dev/null
+     echo "deb [signed-by=/etc/apt/keyrings/winpop.gpg arch=amd64] https://ariajsarkar.github.io/winpop stable main" | sudo tee /etc/apt/sources.list.d/winpop.list > /dev/null
+     sudo apt update
+     ```
+  2. Install each app separately:
+     - **Task Manager:**
+       ```bash
+       sudo apt install winpop-taskmgr
+       ```
+     - **Updates:**
+       ```bash
+       sudo apt install winpop-updates
+       ```
   *(Launcher display names remain **Task Manager** and **Updates**; the `winpop-` prefix prevents APT package name collisions. Maintainer setup: add `APT_GPG_PRIVATE_KEY` + optional `APT_GPG_PASSPHRASE` Actions secrets and set GitHub Pages source to `gh-pages` — `.github/workflows/publish-apt.yml` skips gracefully until configured.)*
 - **Task Manager (`winpop-taskmgr`):** [Download, Install, Update & Uninstall](apps/winpop-taskmgr/README.md#download-install-update--uninstall)
 - **Updates (`winpop-updates`):** [Download, Install, Update & Uninstall](apps/winpop-updater/README.md#download-install-update--uninstall)
