@@ -1,6 +1,6 @@
 [package]
 name = "winpop-taskmgr"
-version = "0.1.1"
+version = "0.1.2"
 description = "Windows 11 Task Manager for Pop!_OS COSMIC"
 authors = ["WinPop Contributors"]
 edition = "2021"

@@ -19,6 +19,14 @@ export const VERSION_TARGETS: Record<string, VersionTarget[]> = {
     { file: "build.toml", kind: "build-toml-app", match: "winpop-taskmgr" },
     { file: "apps/winpop-taskmgr/README.md", kind: "readme-artifacts", match: "task-manager" },
   ],
+  updates: [
+    { file: "apps/winpop-updater/package.json", kind: "json" },
+    { file: "apps/winpop-updater/src-tauri/tauri.conf.json", kind: "json" },
+    { file: "apps/winpop-updater/src-tauri/Cargo.toml", kind: "cargo-package" },
+    { file: "crates/winpop-updates/Cargo.toml", kind: "cargo-package" },
+    { file: "build.toml", kind: "build-toml-app", match: "winpop-updater" },
+    { file: "apps/winpop-updater/README.md", kind: "readme-artifacts", match: "updates" },
+  ],
 };
 
 export function parseVersionsToml(content: string): Record<string, string> {

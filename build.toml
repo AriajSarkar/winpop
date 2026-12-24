@@ -51,7 +51,16 @@ ui_checks = ["lint", "tailwind:check", "test", "build"]
 pkg = "winpop-taskmgr"
 bin = "winpop-taskmgr"
 out_bin = "Task Manager"
-version = "0.1.1"
+version = "0.1.2"
 ui_dir = "apps/winpop-taskmgr"
 features = ["custom-protocol"]
 readme = "apps/winpop-taskmgr/README.md"
+
+[[apps]]
+pkg = "winpop-updater"
+bin = "winpop-updater"
+out_bin = "Updates"
+version = "0.1.0"
+ui_dir = "apps/winpop-updater"
+features = ["custom-protocol"]
+readme = "apps/winpop-updater/README.md"
