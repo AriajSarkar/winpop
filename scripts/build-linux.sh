@@ -12,13 +12,15 @@ case "$APP" in
     APP_DIR="$ROOT_DIR/apps/winpop-taskmgr"
     DISPLAY_NAME="WinPop Task Manager"
     PRODUCT_NAME="Task Manager"
-    PKG_SLUG="task-manager"
+    PKG_SLUG="winpop-taskmgr"
+    LEGACY_PKG="task-manager"
     ;;
   updates)
     APP_DIR="$ROOT_DIR/apps/winpop-updater"
     DISPLAY_NAME="WinPop Updates"
     PRODUCT_NAME="Updates"
-    PKG_SLUG="updates"
+    PKG_SLUG="winpop-updates"
+    LEGACY_PKG="updates"
     ;;
   *)
     echo "::error::Unknown app '$APP' (expected task-manager or updates)" >&2
@@ -51,19 +53,59 @@ echo "==> Building $DISPLAY_NAME v$VERSION ($BUNDLES)"
 
 mkdir -p "$OUT_BUNDLES"
 
+# Repack Debian control metadata so APT package names are conflict-free
+# (winpop-taskmgr / winpop-updates) while keeping desktop Name=Task Manager / Updates.
+repack_and_sign_deb() {
+  local src="$1"
+  local dest="$2"
+  local work
+  work="$(mktemp -d)"
+
+  dpkg-deb -R "$src" "$work/pkg"
+  local ctrl="$work/pkg/DEBIAN/control"
+  grep -Ev '^(Package|Provides|Replaces|Conflicts):' "$ctrl" > "$ctrl.tmp"
+  {
+    echo "Package: $PKG_SLUG"
+    cat "$ctrl.tmp"
+    echo "Provides: $LEGACY_PKG"
+    echo "Replaces: $LEGACY_PKG"
+    echo "Conflicts: $LEGACY_PKG"
+  } > "$ctrl"
+  rm -f "$ctrl.tmp"
+
+  rm -f "$dest" "${dest}.sig"
+  dpkg-deb --root-owner-group --build "$work/pkg" "$dest"
+  rm -rf "$work"
+  local sign_args=(--app-version "$VERSION")
+  if [ -n "${TAURI_SIGNING_PRIVATE_KEY_PATH:-}" ]; then
+    sign_args+=(--private-key-path "$TAURI_SIGNING_PRIVATE_KEY_PATH")
+  fi
+  (cd "$APP_DIR" && bun run tauri signer sign "${sign_args[@]}" "$dest")
+}
+
 copy_signed_bundle() {
   local src="$1"
   local ext="$2"
-  local dest_name=""
   case "$ext" in
-    deb) dest_name="${PKG_SLUG}_${VERSION}_amd64.deb" ;;
-    AppImage) dest_name="${PKG_SLUG}-${VERSION}-linux-x86_64.AppImage" ;;
-    *) dest_name="$(basename "$src" | tr ' ' '-')" ;;
+    deb)
+      repack_and_sign_deb "$src" "$OUT_BUNDLES/${PKG_SLUG}_${VERSION}_amd64.deb"
+      ;;
+    AppImage)
+      local dest_name="${PKG_SLUG}-${VERSION}-linux-x86_64.AppImage"
+      cp -f "$src" "$OUT_BUNDLES/$dest_name"
+      if [ -f "${src}.sig" ]; then
+        cp -f "${src}.sig" "$OUT_BUNDLES/${dest_name}.sig"
+      fi
+      ;;
+    *)
+      local dest_name
+      dest_name="$(basename "$src" | tr ' ' '-')"
+      cp -f "$src" "$OUT_BUNDLES/$dest_name"
+      if [ -f "${src}.sig" ]; then
+        cp -f "${src}.sig" "$OUT_BUNDLES/${dest_name}.sig"
+      fi
+      ;;
   esac
-  cp -f "$src" "$OUT_BUNDLES/$dest_name"
-  if [ -f "${src}.sig" ]; then
-    cp -f "${src}.sig" "$OUT_BUNDLES/${dest_name}.sig"
-  fi
 }
 
 shopt -s nullglob

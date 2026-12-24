@@ -11,9 +11,6 @@ permissions:
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: 0
-  RUSTC_WRAPPER: sccache
-  SCCACHE_GHA_ENABLED: "true"
-  SCCACHE_IDLE_TIMEOUT: "0"
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
 jobs:
@@ -79,7 +76,8 @@ jobs:
             patchelf \
             mold \
             pkg-config \
-            jq
+            jq \
+            dpkg-dev
 
       - uses: oven-sh/setup-bun@v2
 
@@ -87,18 +85,18 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('apps/winpop-updater/bun.lock') }}
+          key: ${{ runner.os }}-bun-${{ hashFiles('apps/*/bun.lock') }}
           restore-keys: |
             ${{ runner.os }}-bun-
 
       - uses: dtolnay/rust-toolchain@stable
 
-      - uses: mozilla-actions/sccache-action@v0.0.10
-
       - uses: Swatinem/rust-cache@v2
         with:
-          shared-key: winpop-updates-release-${{ matrix.bundle }}
-          cache-targets: false
+          shared-key: winpop-release
+          cache-targets: true
+          cache-workspace-crates: false
+          cache-on-failure: false
 
       - name: Install frontend dependencies
         working-directory: apps/winpop-updater
@@ -110,21 +108,14 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
 
-      - name: sccache stats
-        run: sccache --show-stats || true
-
-      - name: Stop sccache
-        if: always()
-        run: sccache --stop-server || true
-
       - name: Upload Linux artifacts (${{ matrix.bundle }})
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact_name }}
           path: |
-            out/release/bundles/updates_*.deb
-            out/release/bundles/updates-*.AppImage
-            out/release/bundles/updates*.sig
+            out/release/bundles/winpop-updates_*.deb
+            out/release/bundles/winpop-updates-*.AppImage
+            out/release/bundles/winpop-updates*.sig
 
   create-release:
     name: Create Updates GitHub Release
@@ -165,7 +156,7 @@ jobs:
           )
           sha256sum artifacts/updates-latest.json | sed 's|artifacts/||' >> artifacts/SHA256SUMS
 
-      - name: Publish versioned Updates release (keep Task Manager as latest)
+      - name: Publish versioned Updates release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.validate-tag.outputs.tag }}
@@ -177,7 +168,7 @@ jobs:
           body: |
             ## Downloads (Linux x86_64)
 
-            - **Debian / Pop!_OS / Ubuntu (`.deb`)**: Recommended package with built-in signed auto-updates.
+            - **Debian / Pop!_OS / Ubuntu (`.deb`)**: Recommended package (`winpop-updates`, replaces `updates`) with built-in signed auto-updates.
             - **AppImage (`.AppImage`)**: Portable single-file executable with built-in signed auto-updates.
 
             ## Update Verification
@@ -193,7 +184,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Update rolling updates-latest manifest (keep Task Manager as latest)
+      - name: Update rolling updates-latest manifest
         uses: softprops/action-gh-release@v2
         with:
           tag_name: updates-latest
@@ -206,3 +197,10 @@ jobs:
             artifacts/updates-latest.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish-apt:
+    needs: create-release
+    permissions:
+      contents: write
+    uses: ./.github/workflows/publish-apt.yml
+    secrets: inherit

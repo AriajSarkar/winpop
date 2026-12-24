@@ -69,28 +69,28 @@ sha256sum --ignore-missing -c SHA256SUMS
 
 **Native `.deb` Package (Recommended — Pop!_OS / Ubuntu 26.04 LTS):**
 ```bash
-sudo apt install ./updates_0.1.0_amd64.deb
+sudo apt install ./winpop-updates_0.1.1_amd64.deb
 ```
-*Note: if `apt` prints an `_apt` `Permission denied` notice for a local `.deb` inside `$HOME`, it is harmless and the install still succeeded.*
+*Note: Debian package `winpop-updates` installs with launcher name **Updates** and cleanly replaces older `updates` installs. If `apt` prints an `_apt` `Permission denied` notice for a local `.deb` inside `$HOME`, it is harmless and the install still succeeded.*
 
 **Portable AppImage:**
 ```bash
-chmod +x updates-0.1.0-linux-x86_64.AppImage
-./updates-0.1.0-linux-x86_64.AppImage
+chmod +x winpop-updates-0.1.1-linux-x86_64.AppImage
+./winpop-updates-0.1.1-linux-x86_64.AppImage
 ```
 
 ### 3. Update
 - **In-app signed self-updater (`Advanced options → Updates app`):**
   - Uses `tauri-plugin-updater` (`rustls-tls`, HTTPS-only endpoint at `releases/download/updates-latest/updates-latest.json`, **Minisign** signature verified in Rust).
-  - Independent release tags (`updates-v*.*.*`, `make_latest: false`) never collide with or hijack `Task Manager`'s `v*.*.*` releases.
+  - Independent release tags (`updates-v*.*.*`, `make_latest: "false"`) stay completely separate from `Task Manager`'s `taskmgr-v*.*.*` releases.
 - **Manual update:**
-  - **`.deb`:** Download the newer `.deb` and run `sudo apt install ./updates_<version>_amd64.deb`.
+  - **`.deb`:** Download the newer `.deb` and run `sudo apt install ./winpop-updates_<version>_amd64.deb`.
   - **`.AppImage`:** Download the newer `.AppImage`, `chmod +x`, and replace the previous file.
 
 ### 4. Uninstall
 - **`.deb`:**
   ```bash
-  sudo apt remove updates
+  sudo apt remove winpop-updates
   ```
 - **`.AppImage`:** Delete the `.AppImage` file.
 - **Optional — remove saved history, settings, and custom sources:**

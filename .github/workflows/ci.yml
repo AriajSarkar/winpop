@@ -42,8 +42,9 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
         with:
-          shared-key: winpop
-          cache-targets: false
+          shared-key: winpop-ci
+          cache-targets: true
+          cache-workspace-crates: false
           cache-on-failure: false
           save-if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
 
