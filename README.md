@@ -107,7 +107,7 @@ All build profiles, apps, and caching rules live in **[build.toml](build.toml)**
 
 Each WinPop application ships standard Linux packages (`.deb`, `.AppImage`, portable `.tar.gz`, `latest.json`, and `SHA256SUMS`) and documents its exact steps in its own README:
 
-- **Direct APT Install (once GitHub Pages APT repo is enabled):**
+- **Direct APT Install (Pop!_OS / Ubuntu 24.04–26.04, `amd64`):**
   1. Add the signed WinPop repository once:
      ```bash
      curl -fsSL https://ariajsarkar.github.io/winpop/winpop.gpg | sudo tee /etc/apt/keyrings/winpop.gpg > /dev/null
