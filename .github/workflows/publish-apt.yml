@@ -71,8 +71,9 @@ jobs:
       - name: Deploy APT repository to gh-pages
         if: steps.check.outputs.enabled == 'true'
         run: |
+          HASH_FMT="$(git rev-parse --show-object-format)"
           cd apt-site
-          git init -b gh-pages
+          git init --object-format="$HASH_FMT" -b gh-pages
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
