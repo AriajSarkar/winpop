@@ -1,0 +1,48 @@
+@font-face {
+  font-family: "remixicon";
+  src: url("remixicon/fonts/remixicon.woff2") format("woff2");
+  font-display: block;
+}
+
+[class^="ri-"],
+[class*=" ri-"] {
+  font-family: "remixicon" !important;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ri-apps-2-line::before { content: "\ea42"; }
+.ri-arrow-down-line::before { content: "\ea4c"; }
+.ri-arrow-down-s-line::before { content: "\ea4e"; }
+.ri-arrow-right-s-line::before { content: "\ea6e"; }
+.ri-arrow-up-s-line::before { content: "\ea78"; }
+.ri-box-3-line::before { content: "\f2f5"; }
+.ri-check-line::before { content: "\eb7b"; }
+.ri-checkbox-blank-line::before { content: "\eb7f"; }
+.ri-checkbox-circle-line::before { content: "\eb81"; }
+.ri-close-circle-line::before { content: "\eb97"; }
+.ri-close-line::before { content: "\eb99"; }
+.ri-cpu-line::before { content: "\ebf0"; }
+.ri-delete-bin-6-line::before { content: "\ec26"; }
+.ri-download-cloud-2-line::before { content: "\ec56"; }
+.ri-error-warning-line::before { content: "\eca1"; }
+.ri-file-copy-line::before { content: "\ecd5"; }
+.ri-history-line::before { content: "\ee17"; }
+.ri-information-line::before { content: "\ee59"; }
+.ri-loader-4-line::before { content: "\eec6"; }
+.ri-lock-2-line::before { content: "\eecc"; }
+.ri-refresh-line::before { content: "\f064"; }
+.ri-restart-line::before { content: "\f080"; }
+.ri-search-line::before { content: "\f0d1"; }
+.ri-settings-3-line::before { content: "\f0e6"; }
+.ri-shield-check-line::before { content: "\f100"; }
+.ri-shield-star-line::before { content: "\f10a"; }
+.ri-sparkling-line::before { content: "\f36d"; }
+.ri-speed-up-line::before { content: "\f371"; }
+.ri-stack-line::before { content: "\f181"; }
+.ri-store-2-line::before { content: "\f1a5"; }
+.ri-subtract-line::before { content: "\f1af"; }
+.ri-terminal-box-line::before { content: "\f1f6"; }
+.ri-time-line::before { content: "\f20f"; }
+.ri-ubuntu-line::before { content: "\f241"; }

@@ -26,13 +26,22 @@ Existing Linux tools either looked completely different from what I was used to 
 
 See the full showcase, screenshots, telemetry formulas, and install guide in **[apps/winpop-taskmgr/README.md](apps/winpop-taskmgr/README.md)**.
 
+## Preview — Updates (`winpop-updater`)
+
+| Updates | Update History | Sources |
+| :---: | :---: | :---: |
+| ![Updates Home](.github/assets/updatesHome.png) | ![Updates History](.github/assets/updatesHistory.png) | ![Updates Sources](.github/assets/updatesSources.png) |
+
+See the full showcase, password/safety guarantees, and install guide in **[apps/winpop-updater/README.md](apps/winpop-updater/README.md)**.
+
 ---
 
 ## Applications & Roadmap
 
 | Component | Status | Details |
 | --- | --- | --- |
-| **[Task Manager](apps/winpop-taskmgr/README.md)** (`winpop-taskmgr`) | **Ready (`v0.1.0`)** | Windows 11-style 8-tab monitor with live COSMIC theme sync, real app icons, single-instance lock, signed in-app updater, and `.deb` / `.AppImage` / `.tar.gz` packaging |
+| **[Task Manager](apps/winpop-taskmgr/README.md)** (`winpop-taskmgr`) | **Ready (`v0.1.2`)** | Windows 11-style 8-tab monitor with live COSMIC theme sync, real app icons, single-instance lock, signed in-app updater, and `.deb` / `.AppImage` / `.tar.gz` packaging |
+| **[Updates](apps/winpop-updater/README.md)** (`winpop-updater`) | **Ready (`v0.1.0`)** | Windows 11-style unified updater for APT, Flatpak, firmware (`fwupd`/LVFS), and Snap with native Polkit auth, AC/dpkg/sleep guards, running-app restart alerts, categorized history, read-only terminal log, and signed self-updater |
 | **COSMIC Win11 Layout & Shortcuts** | Planned | Bottom centered taskbar, Start Menu, `Ctrl+Shift+Esc` binding, icons, cursors, and Frosted Glass theme profiles |
 | **Passkey / WebAuthn UX** | Planned | Centered approval prompts for TPM 2.0 / software FIDO2 / phone-QR `caBLEv2` passkeys |
 | **Setup & Rollback CLI** | Planned | Modular, reversible script to apply and restore COSMIC Win11 defaults cleanly |
@@ -52,23 +61,27 @@ winpop/
 ├── .cargo/config.toml         # Local compiler cache configuration
 ├── package.json               # Root Bun task runner scripts
 ├── crates/
-│   └── winpop-telemetry/      # Pure Rust Linux telemetry & process-control library
+│   ├── winpop-telemetry/      # Pure Rust Linux telemetry & process-control library
+│   └── winpop-updates/        # Pure Rust update, safety, restart & history engine
 ├── apps/
-│   └── winpop-taskmgr/        # Task Manager (Tauri 2 + React 19 + TypeScript + Tailwind v4)
-│       └── README.md          # App screenshots, telemetry specs, and install steps
+│   ├── winpop-taskmgr/        # Task Manager (Tauri 2 + React 19 + TypeScript + Tailwind v4)
+│   │   └── README.md          # App screenshots, telemetry specs, and install steps
+│   └── winpop-updater/        # Updates (Tauri 2 + React 19 + TypeScript + Tailwind v4)
+│       └── README.md          # App screenshots, safety/auth specs, and install steps
 ├── scripts/
 │   ├── versions.ts                   # Reads VERSIONS.toml (list, check, sync across manifests)
 │   ├── build.ts                      # Reads build.toml (dev, release-test, release, verify)
 │   ├── package.ts                    # Local .deb, portable .tar.gz, and SHA256SUMS packager
-│   ├── build-linux.sh                # Tauri .deb/.AppImage bundle build & normalization
+│   ├── build-linux.sh                # Tauri .deb/.AppImage bundle build & normalization (per app)
 │   ├── generate-updater-manifest.ts  # Generates signed latest.json updater manifest
 │   └── updater-signing-env.sh        # Loads updater signing env (or opt-in throwaway key)
 ├── .github/
 │   ├── ARCHITECTURE.md               # Architecture, packaging, and telemetry specification
 │   ├── assets/                       # Public README screenshots
 │   └── workflows/
-│       ├── ci.yml                    # CI verification with lean main-only caching
-│       └── release.yml               # Tagged release build, Minisign signing & GitHub Release
+│       ├── ci.yml                    # CI verification with lean main-only caching (never releases)
+│       ├── release.yml               # Task Manager release (only on v*.*.* tags)
+│       └── release-updates.yml       # Updates release (only on updates-v*.*.* tags)
 ├── AGENTS.md                  # Shared repository coding rules (mirrored for AI tools)
 └── .agents/skills/            # Reusable skills (minimal-change, code-quality, frontend-design)
 ```
@@ -93,7 +106,9 @@ All build profiles, apps, and caching rules live in **[build.toml](build.toml)**
 Each WinPop application ships standard Linux packages (`.deb`, `.AppImage`, portable `.tar.gz`, `latest.json`, and `SHA256SUMS`) and documents its exact steps in its own README:
 
 - **Task Manager (`winpop-taskmgr`):** [Download, Install, Update & Uninstall](apps/winpop-taskmgr/README.md#download-install-update--uninstall)
-- **Signed Updates:** `winpop-taskmgr` ships a hardened `tauri-plugin-updater` flow (`rustls-tls`, HTTPS-only, Minisign-verified in Rust, least-privilege capabilities, strict CSP). Tagged releases (`v*.*.*`) are built via Tauri bundler, signed, and published via [.github/workflows/release.yml](.github/workflows/release.yml).
+- **Updates (`winpop-updater`):** [Download, Install, Update & Uninstall](apps/winpop-updater/README.md#download-install-update--uninstall)
+- **Independent Tagged Releases:** Normal commits and PRs only run `ci.yml` (never release builds). Tagging `v*.*.*` releases **Task Manager** only via [.github/workflows/release.yml](.github/workflows/release.yml) (`latest.json`); tagging `updates-v*.*.*` releases **Updates** only via [.github/workflows/release-updates.yml](.github/workflows/release-updates.yml) (`updates-latest/updates-latest.json` with `make_latest: false` so Task Manager's latest URL is never hijacked).
+- **Signed Updates:** Both apps ship hardened `tauri-plugin-updater` flows (`rustls-tls`, HTTPS-only, Minisign-verified in Rust, least-privilege capabilities, strict CSP).
 
 ---
 

@@ -2,10 +2,29 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-APP_DIR="$ROOT_DIR/apps/winpop-taskmgr"
 BUNDLE_SRC="$ROOT_DIR/target/release/bundle"
 OUT_BUNDLES="$ROOT_DIR/out/release/bundles"
 BUNDLES="${1:-deb,appimage}"
+APP="${2:-task-manager}"
+
+case "$APP" in
+  task-manager)
+    APP_DIR="$ROOT_DIR/apps/winpop-taskmgr"
+    DISPLAY_NAME="WinPop Task Manager"
+    PRODUCT_NAME="Task Manager"
+    PKG_SLUG="task-manager"
+    ;;
+  updates)
+    APP_DIR="$ROOT_DIR/apps/winpop-updater"
+    DISPLAY_NAME="WinPop Updates"
+    PRODUCT_NAME="Updates"
+    PKG_SLUG="updates"
+    ;;
+  *)
+    echo "::error::Unknown app '$APP' (expected task-manager or updates)" >&2
+    exit 1
+    ;;
+esac
 
 cd "$ROOT_DIR"
 
@@ -27,7 +46,7 @@ if [ -z "${LDAI_RUNTIME_FILE:-}" ] && [ -f "$HOME/.cache/tauri/runtime-x86_64" ]
   export LDAI_RUNTIME_FILE="$HOME/.cache/tauri/runtime-x86_64"
 fi
 
-echo "==> Building WinPop Task Manager v$VERSION ($BUNDLES)"
+echo "==> Building $DISPLAY_NAME v$VERSION ($BUNDLES)"
 (cd "$APP_DIR" && bun run tauri build --bundles "$BUNDLES")
 
 mkdir -p "$OUT_BUNDLES"
@@ -37,8 +56,8 @@ copy_signed_bundle() {
   local ext="$2"
   local dest_name=""
   case "$ext" in
-    deb) dest_name="task-manager_${VERSION}_amd64.deb" ;;
-    AppImage) dest_name="task-manager-${VERSION}-linux-x86_64.AppImage" ;;
+    deb) dest_name="${PKG_SLUG}_${VERSION}_amd64.deb" ;;
+    AppImage) dest_name="${PKG_SLUG}-${VERSION}-linux-x86_64.AppImage" ;;
     *) dest_name="$(basename "$src" | tr ' ' '-')" ;;
   esac
   cp -f "$src" "$OUT_BUNDLES/$dest_name"
@@ -47,11 +66,11 @@ copy_signed_bundle() {
   fi
 }
 
-shopt -s globstar nullglob
-for file in "$BUNDLE_SRC"/deb/*.deb; do
+shopt -s nullglob
+for file in "$BUNDLE_SRC"/deb/"${PRODUCT_NAME}_${VERSION}"*.deb; do
   copy_signed_bundle "$file" "deb"
 done
-for file in "$BUNDLE_SRC"/appimage/*.AppImage; do
+for file in "$BUNDLE_SRC"/appimage/"${PRODUCT_NAME}_${VERSION}"*.AppImage; do
   copy_signed_bundle "$file" "AppImage"
 done
 

@@ -57,20 +57,20 @@ sha256sum --ignore-missing -c SHA256SUMS
 
 **Native `.deb` Package (Recommended — Pop!_OS / Ubuntu 26.04 LTS):**
 ```bash
-sudo apt install ./task-manager_0.1.1_amd64.deb
+sudo apt install ./task-manager_0.1.2_amd64.deb
 ```
 *Note: if `apt` prints an `_apt` `Permission denied` notice for a local `.deb` inside `$HOME`, it is harmless and the install still succeeded.*
 
 **Portable AppImage:**
 ```bash
-chmod +x task-manager-0.1.1-linux-x86_64.AppImage
-./task-manager-0.1.1-linux-x86_64.AppImage
+chmod +x task-manager-0.1.2-linux-x86_64.AppImage
+./task-manager-0.1.2-linux-x86_64.AppImage
 ```
 
 **Portable `.tar.gz` (No `sudo` Required):**
 ```bash
-tar -xzf task-manager-0.1.1-linux-x86_64.tar.gz
-cd task-manager-0.1.1-linux-x86_64
+tar -xzf task-manager-0.1.2-linux-x86_64.tar.gz
+cd task-manager-0.1.2-linux-x86_64
 ./install.sh     # installs to ~/.local/bin + ~/.local/share
 ```
 

@@ -212,15 +212,21 @@ pub fn ensure_xdg_desktop_icon() {
         return;
     };
 
-    let svg_bytes = include_bytes!("../icons/winpop-taskmgr.svg");
-    let png_bytes = include_bytes!("../icons/128x128.png");
+    let icon_32 = include_bytes!("../icons/32x32.png");
+    let icon_128 = include_bytes!("../icons/128x128.png");
+    let icon_256 = include_bytes!("../icons/128x128@2x.png");
+    let _ = fs::remove_file(data_dir.join("icons/hicolor/scalable/apps/winpop-taskmgr.svg"));
     write_if_changed(
-        &data_dir.join("icons/hicolor/scalable/apps/winpop-taskmgr.svg"),
-        svg_bytes,
+        &data_dir.join("icons/hicolor/32x32/apps/winpop-taskmgr.png"),
+        icon_32,
     );
     write_if_changed(
         &data_dir.join("icons/hicolor/128x128/apps/winpop-taskmgr.png"),
-        png_bytes,
+        icon_128,
+    );
+    write_if_changed(
+        &data_dir.join("icons/hicolor/256x256/apps/winpop-taskmgr.png"),
+        icon_256,
     );
 
     let exe_cmd = env::current_exe()

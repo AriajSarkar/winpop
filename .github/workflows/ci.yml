@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
 
 # Lean caching: saves on main pushes only so PRs reuse the warm cache without
@@ -53,12 +53,21 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('apps/winpop-taskmgr/bun.lock') }}
+          key: ${{ runner.os }}-bun-${{ hashFiles('apps/*/bun.lock') }}
           restore-keys: |
             ${{ runner.os }}-bun-
 
-      - name: Frontend lint, Tailwind check, tests, and build
+      - name: Task Manager frontend checks and build
         working-directory: apps/winpop-taskmgr
+        run: |
+          bun install --frozen-lockfile
+          bun run lint
+          bun run tailwind:check
+          bun run test
+          bun run build
+
+      - name: Updates frontend checks and build
+        working-directory: apps/winpop-updater
         run: |
           bun install --frozen-lockfile
           bun run lint
