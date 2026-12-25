@@ -1,0 +1,25 @@
+[workspace]
+
+[package]
+name = "winpop-taskmgr-rsswind"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "GPL-3.0-or-later"
+
+[dependencies]
+rsswind = { path = "../../../../Crates-For-Rust/rsswind", features = ["shell"] }
+winpop-telemetry = { path = "../../crates/winpop-telemetry" }
+png = "0.18.1"
+softbuffer = "0.4.8"
+winit = "0.30.13"
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = "deny"
+pedantic = "warn"
+
+[profile.release]
+strip = "symbols"
